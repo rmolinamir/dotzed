@@ -28,7 +28,7 @@ This repo contains user-level configuration for the Zed editor: a VS Code–styl
 - Biome is the formatter for JavaScript, TypeScript, TSX, JSON, and JSONC in this repository. On format, Biome fixes are applied via `source.fixAll.biome`.
 - The global Biome LSP guard requires a config file so the installed extension does not lint projects without a Biome config.
 - Other repositories can configure their own formatters and code actions in `.zed/settings.json`. Zed’s default formatter selection remains available when no formatter is configured.
-- Keep framework-specific file scan exclusions in the projects that generate those directories.
+- Global file scan exclusions retain common dependency, cache, and build directories; individual projects can override them in `.zed/settings.json`.
 
 ### Tasks
 - “Sort JSON (current file)” task runs Biome with `--write --unsafe` on the current file and uses the repo’s `biome.json`. It is available globally and runs only when explicitly invoked. Automatic Biome formatting remains repository-specific.

@@ -44,7 +44,16 @@
   "edit_predictions": {
     "provider": "none"
   },
-  "file_scan_exclusions": ["...", "**/node_modules"],
+  "file_scan_exclusions": [
+    "...",
+    "**/node_modules",
+    "**/.turbo",
+    "**/dist",
+    "**/.output",
+    "**/.nitro",
+    "**/.tanstack",
+    "**/.wrangler"
+  ],
   "git_panel": {
     "diff_stats": true,
     "dock": "left",
