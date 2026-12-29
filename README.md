@@ -6,7 +6,7 @@ This repo contains user-level configuration for the Zed editor: a VS Code–styl
 
 1. Back up any existing `~/.config/zed` directory.
 2. Clone this repo into `~/.config/zed` so the files sit at the root.
-3. Run `pnpm install` to install the local Biome binary for this repository’s tasks.
+3. Run `pnpm install` to install the local Biome binary for the global JSON sorting task and this repository’s tooling.
 4. Launch Zed, then restart once to ensure settings and themes reload.
 
 ## What’s here
@@ -14,7 +14,7 @@ This repo contains user-level configuration for the Zed editor: a VS Code–styl
 - `settings.json`: Main Zed settings (editor behavior, language tooling, UI, themes, agent config).
 - `keymap.json`: Custom key bindings on top of the base keymap.
 - `.zed/settings.json`: Repository-specific Biome formatting and code actions.
-- `.zed/tasks.json`: Repository-specific [Zed Tasks](https://zed.dev/docs/tasks) (e.g., JSON sorting via Biome).
+- `tasks.json`: Global [Zed Tasks](https://zed.dev/docs/tasks), including manual JSON sorting via Biome.
 - `biome.json`: Biome formatter/linter configuration used by tasks and LSP.
 - `package.json` + `pnpm-lock.yaml`: Pin Biome tooling via pnpm.
 
@@ -31,7 +31,7 @@ This repo contains user-level configuration for the Zed editor: a VS Code–styl
 - Keep framework-specific file scan exclusions in the projects that generate those directories.
 
 ### Tasks
-- “Sort JSON (current file)” task runs Biome with `--write --unsafe` on the current file and uses the repo’s `biome.json`. It is available only when this repository is open.
+- “Sort JSON (current file)” task runs Biome with `--write --unsafe` on the current file and uses the repo’s `biome.json`. It is available globally and runs only when explicitly invoked. Automatic Biome formatting remains repository-specific.
 
 ### Biome formatting rules
 - Sorted keys enabled via assist actions.
@@ -41,6 +41,6 @@ This repo contains user-level configuration for the Zed editor: a VS Code–styl
 
 ## Notes
 - `keymap.json` and `settings.json` use comments (JSONC style), so JSON tooling must allow comments to parse them.
-- The task runs Biome via pnpm in this repo, so `node_modules` needs to be installed for the task to work.
+- The global task runs Biome via pnpm in `~/.config/zed`, so `node_modules` needs to be installed there on each machine.
 - SSH hosts are configured per machine in `~/.ssh/config`. User settings explicitly enable `read_ssh_config` and omit `ssh_connections` so personal and work machines can use different hosts.
 - Zed may write `ssh_connections` when connecting to or saving remote projects. Do not commit that property; Git cannot ignore individual JSON properties natively. Review changes to `settings.json` before staging.

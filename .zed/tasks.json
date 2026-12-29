@@ -1,9 +1,0 @@
-[
-  {
-    "command": "pnpm --dir \"$ZED_WORKTREE_ROOT\" exec biome check --config-path \"$ZED_WORKTREE_ROOT/biome.json\" --write --unsafe \"$ZED_FILE\"",
-    "hide": "always",
-    "label": "Sort JSON (current file)",
-    "reveal": "never",
-    "use_new_terminal": true
-  }
-]
