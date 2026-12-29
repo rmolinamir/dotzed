@@ -9,8 +9,6 @@
 {
   "agent": {
     "dock": "right",
-    "favorite_models": [],
-    "model_parameters": [],
     "threads_sidebar": {
       "position": "right"
     }
@@ -44,24 +42,9 @@
   },
   "diff_view_style": "split",
   "edit_predictions": {
-    "mode": "eager",
-    "ollama": {
-      "max_output_tokens": 64,
-      "model": "qwen2.5-coder:7b",
-      "prompt_format": "infer"
-    },
     "provider": "none"
   },
-  "file_scan_exclusions": [
-    "...",
-    "**/node_modules",
-    "**/.turbo",
-    "**/dist",
-    "**/.output",
-    "**/.nitro",
-    "**/.tanstack",
-    "**/.wrangler"
-  ],
+  "file_scan_exclusions": ["...", "**/node_modules"],
   "git_panel": {
     "diff_stats": true,
     "dock": "left",
@@ -146,25 +129,7 @@
     },
     "tailwindcss-language-server": {
       "settings": {
-        "classFunctions": ["cva", "cx"],
-        "experimental": {
-          "classRegex": ["[cls|className]\\s\\:\\=\\s\"([^\"]*)"]
-        }
-      }
-    },
-    "vtsls": {
-      "enable_lsp_tasks": true,
-      "settings": {
-        "javascript": {
-          "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
-        },
-        "typescript": {
-          "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
-        }
+        "classFunctions": ["clsx", "cn", "cva", "cx", "twMerge"]
       }
     }
   },
@@ -209,7 +174,6 @@
   },
   "terminal": {
     "dock": "bottom",
-    "env": {},
     "font_family": "MesloLGS NF",
     "font_size": 14.0
   },

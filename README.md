@@ -1,41 +1,45 @@
 # dotzed
 
-This repo contains user-level configuration for the Zed editor. It’s focused on JSON/JSONC formatting with Biome via [Zed Tasks](https://zed.dev/docs/tasks), a VS Code–style keymap baseline, a VS Code inspired theme, and a few productivity-focused defaults.
+This repo contains user-level configuration for the Zed editor: a VS Code–style keymap baseline, a VS Code inspired theme, language server preferences, and productivity-focused defaults. Repository-specific formatting and linting live in `.zed/`.
 
 ## Init (New Zed Install)
 
 1. Back up any existing `~/.config/zed` directory.
 2. Clone this repo into `~/.config/zed` so the files sit at the root.
-3. Run `pnpm install` to install the local Biome binary for tasks.
+3. Run `pnpm install` to install the local Biome binary for this repository’s tasks.
 4. Launch Zed, then restart once to ensure settings and themes reload.
 
 ## What’s here
 
 - `settings.json`: Main Zed settings (editor behavior, language tooling, UI, themes, agent config).
 - `keymap.json`: Custom key bindings on top of the base keymap.
-- `tasks.json`: Zed task entries (e.g., JSON sorting via Biome).
+- `.zed/settings.json`: Repository-specific Biome formatting and code actions.
+- `.zed/tasks.json`: Repository-specific [Zed Tasks](https://zed.dev/docs/tasks) (e.g., JSON sorting via Biome).
 - `biome.json`: Biome formatter/linter configuration used by tasks and LSP.
 - `package.json` + `pnpm-lock.yaml`: Pin Biome tooling via pnpm.
 
 ### Editor + UI + Theme
 - Base keymap: **VSCode**.
-- Fonts: UI font size 16; buffer font size 14.
+- Fonts: UI font size 16; buffer font size 15.
 - Tab size set to 2.
 
 ### Language tooling
-- Biome is the formatter for JavaScript, TypeScript, TSX, and JSONC.
-- On format, Biome fixes are applied via `source.fixAll.biome` for those languages.
-- Biome LSP requires a config file (ensures repo-level config is honored).
+- User settings keep TypeScript and Tailwind CSS language server preferences but do not select a formatter or code actions.
+- Biome is the formatter for JavaScript, TypeScript, TSX, JSON, and JSONC in this repository. On format, Biome fixes are applied via `source.fixAll.biome`.
+- The global Biome LSP guard requires a config file so the installed extension does not lint projects without a Biome config.
+- Other repositories can configure their own formatters and code actions in `.zed/settings.json`. Zed’s default formatter selection remains available when no formatter is configured.
+- Keep framework-specific file scan exclusions in the projects that generate those directories.
 
 ### Tasks
-- “Sort JSON (current file)” task runs Biome with `--write --unsafe` on the current file and uses the repo’s `biome.json`.
+- “Sort JSON (current file)” task runs Biome with `--write --unsafe` on the current file and uses the repo’s `biome.json`. It is available only when this repository is open.
 
 ### Biome formatting rules
 - Sorted keys enabled via assist actions.
 - JSON parser allows comments and trailing commas (JSONC support).
-- Formatter uses 2-space indentation and trailing commas.
+- Formatter uses 2-space indentation and no trailing commas.
 - Linting enabled; VCS integration disabled.
 
 ## Notes
 - `keymap.json` and `settings.json` use comments (JSONC style), so JSON tooling must allow comments to parse them.
 - The task runs Biome via pnpm in this repo, so `node_modules` needs to be installed for the task to work.
+- Zed reads SSH host configuration from `~/.ssh/config` by default, but also writes saved remote projects to `ssh_connections` in user settings. Git cannot ignore individual JSON properties natively. Keep machine-specific or sensitive connection details out of tracked settings; a separate generated runtime settings file is an option if this state needs to stay local.
