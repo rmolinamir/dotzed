@@ -42,4 +42,5 @@ This repo contains user-level configuration for the Zed editor: a VS Code–styl
 ## Notes
 - `keymap.json` and `settings.json` use comments (JSONC style), so JSON tooling must allow comments to parse them.
 - The task runs Biome via pnpm in this repo, so `node_modules` needs to be installed for the task to work.
-- Zed reads SSH host configuration from `~/.ssh/config` by default, but also writes saved remote projects to `ssh_connections` in user settings. Git cannot ignore individual JSON properties natively. Keep machine-specific or sensitive connection details out of tracked settings; a separate generated runtime settings file is an option if this state needs to stay local.
+- SSH hosts are configured per machine in `~/.ssh/config`. User settings explicitly enable `read_ssh_config` and omit `ssh_connections` so personal and work machines can use different hosts.
+- Zed may write `ssh_connections` when connecting to or saving remote projects. Do not commit that property; Git cannot ignore individual JSON properties natively. Review changes to `settings.json` before staging.
