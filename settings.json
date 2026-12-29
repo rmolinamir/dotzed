@@ -114,16 +114,6 @@
       ]
     },
     "JavaScript": {
-      "code_actions_on_format": {
-        "source.fixAll.biome": true
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "biome"
-          }
-        }
-      ],
       "language_servers": [
         "typescript-ls",
         "!vtsls",
@@ -131,30 +121,7 @@
         "..."
       ]
     },
-    // `tsconfig.json` files are treated as JSONC. See: https://github.com/helix-editor/helix/pull/12031
-    "JSONC": {
-      "code_actions_on_format": {
-        "source.fixAll.biome": true
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "biome"
-          }
-        }
-      ]
-    },
     "TSX": {
-      "code_actions_on_format": {
-        "source.fixAll.biome": true
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "biome"
-          }
-        }
-      ],
       "language_servers": [
         "typescript-ls",
         "!vtsls",
@@ -163,16 +130,6 @@
       ]
     },
     "TypeScript": {
-      "code_actions_on_format": {
-        "source.fixAll.biome": true
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "biome"
-          }
-        }
-      ],
       "language_servers": [
         "typescript-ls",
         "!vtsls",
@@ -224,6 +181,25 @@
   },
   "semantic_tokens": "combined",
   "show_edit_predictions": true,
+  "ssh_connections": [
+    {
+      "args": [],
+      "host": "development",
+      "projects": [
+        {
+          "paths": ["/home"]
+        },
+        {
+          "paths": ["/home/rmolinamir"]
+        }
+      ]
+    },
+    {
+      "args": [],
+      "host": "homelab",
+      "projects": []
+    }
+  ],
   "sticky_scroll": {
     "enabled": true
   },
