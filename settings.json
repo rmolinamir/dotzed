@@ -144,27 +144,9 @@
   "project_panel": {
     "dock": "left"
   },
+  "read_ssh_config": true,
   "semantic_tokens": "combined",
   "show_edit_predictions": true,
-  "ssh_connections": [
-    {
-      "args": [],
-      "host": "development",
-      "projects": [
-        {
-          "paths": ["/home"]
-        },
-        {
-          "paths": ["/home/rmolinamir"]
-        }
-      ]
-    },
-    {
-      "args": [],
-      "host": "homelab",
-      "projects": []
-    }
-  ],
   "sticky_scroll": {
     "enabled": true
   },
