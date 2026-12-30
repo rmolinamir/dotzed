@@ -18,7 +18,7 @@
         ],
         "background": "#141414FF",
         "background.appearance": "opaque",
-        "border": "#FFFFFF0D",
+        "border": "#FFFFFF55",
         "border.disabled": "#CCCCCC99",
         "border.focused": "#88C0D0FF",
         "border.selected": "#88C0D0FF",
